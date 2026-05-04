@@ -221,55 +221,70 @@ def getauthenicate(username, password):
 
 def customer(username, password):
     if getauthenicate(username, password):
-        print("In Customer")
         st.title("Welcome to Pharmacy Store")
 
         st.subheader("Your Order Details")
         order_result = order_view_data(username)
-        # st.write(cust_result)
         with st.expander("View All Order Data"):
             order_clean_df = pd.DataFrame(order_result, columns=["Name", "Items", "Qty", "ID"])
             st.dataframe(order_clean_df)
 
         drug_result = drug_view_all_data()
-        print(drug_result)
 
-
+        # ---------------- MEDICINES ----------------
         st.subheader("Drug: "+drug_result[0][0])
         img = Image.open('images/dolo650.jpg')
         st.image(img, width=100, caption="Rs. 15/-")
-        dolo650 = st.slider(label="Quantity",min_value=0, max_value=5, key= 1)
+        dolo650 = st.slider("Quantity", 0, 5, key=1)
         st.info("When to USE: " + str(drug_result[0][2]))
-
 
         st.subheader("Drug: " + drug_result[1][0])
         img = Image.open('images/strepsils.JPG')
-        st.image(img, width=100 , caption="Rs. 10/-")
-        strepsils = st.slider(label="Quantity",min_value=0, max_value=5, key= 2)
+        st.image(img, width=100, caption="Rs. 10/-")
+        strepsils = st.slider("Quantity", 0, 5, key=2)
         st.info("When to USE: " + str(drug_result[1][2]))
 
         st.subheader("Drug: " + drug_result[2][0])
         img = Image.open('images/vicks.JPG')
         st.image(img, width=100, caption="Rs. 65/-")
-        vicks = st.slider(label="Quantity",min_value=0, max_value=5, key=3)
+        vicks = st.slider("Quantity", 0, 5, key=3)
         st.info("When to USE: " + str(drug_result[2][2]))
 
+        # ---------------- NEW INPUTS ----------------
+        st.subheader("Delivery Details")
+        address = st.text_area("Enter Delivery Address")
+        payment = st.selectbox("Select Payment Method", ["Cash on Delivery", "UPI", "Card"])
 
+        # ---------------- BUY BUTTON ----------------
+        if st.button("Buy now"):
 
-        if st.button(label="Buy now"):
-            O_items = ""
+            if address == "":
+                st.warning("Please enter your delivery address")
+            else:
+                O_items = ""
 
-            if int(dolo650) > 0:
-                O_items += "Dolo-650,"
-            if int(strepsils) > 0:
-                O_items += "Strepsils,"
-            if int(vicks) > 0:
-                O_items += "Vicks"
-            O_Qty = str(dolo650)+str(',') + str(strepsils) + str(",") + str(vicks)
+                if dolo650 > 0:
+                    O_items += "Dolo-650,"
+                if strepsils > 0:
+                    O_items += "Strepsils,"
+                if vicks > 0:
+                    O_items += "Vicks"
 
-            O_id = username + "#O" + str(random.randint(0,1000000))
-            #order_add_data(O_Name, O_Items,O_Qty, O_id):
-            order_add_data(username, O_items, O_Qty, O_id)
+                O_Qty = str(dolo650) + "," + str(strepsils) + "," + str(vicks)
+
+                O_id = username + "#O" + str(random.randint(0, 1000000))
+
+                # Save to DB
+                order_add_data(username, O_items, O_Qty, O_id)
+
+                # Show Confirmation
+                st.success("Order Placed Successfully!")
+                st.write("Items:", O_items)
+                st.write("Quantity:", O_Qty)
+                st.write("Address:", address)
+                st.write("Payment Method:", payment)
+
+                st.balloons()
 
 
 

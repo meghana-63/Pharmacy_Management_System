@@ -3,9 +3,10 @@
 ### Mini Project for Database Management Systems (18CSC303J)
 
 Members:
-- Aditi Mittal (RA1911003010226)
-- Anweasha Saha (RA1911003010235)
-- Vijay Ravichander (RA1911003010239)
+- Jeevitha M (20241CSE0246)
+- Anaha B H  (20241CSE0283)
+- Meghana M (20241CSE0277)
+- pREM KUMAR t (20241CSE0273)
 
 ## PROBLEM STATEMENT
 - In this era of growing demands of pharmaceutical and chemical products for health and medicine; every medical store, be it a small of medium sized businesses are running rampant towards efficient store management and rapid revenue computation. 
